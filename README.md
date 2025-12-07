@@ -1,4 +1,4 @@
-# RAG Demo (Refactored)
+# RAG (Refactored)
 
 This repository contains a cleaned-up version of a simple Retrieval-Augmented Generation (RAG) service.  
 The application uses **FastAPI**, **LangGraph**, and **Qdrant**, with an automatic in-memory fallback if Qdrant is unavailable.
