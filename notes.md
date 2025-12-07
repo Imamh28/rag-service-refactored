@@ -1,0 +1,5 @@
+Main design decisions: implemented a layered architecture to separate API handling from core logic. A DocumentStorage interface (Strategy pattern) was introduced to abstract the data layer, allowing the system to switch between Qdrant and in-memory storage without modifying the business logic.
+
+One trade-off: I chose increased file granularity over single-file simplicity. While splitting the code into api, services, and core modules adds initial boilerplate, it was necessary to resolve the circular dependencies and global state issues present in the original implementation.
+
+How this improves maintainability: uses explicit dependency injection rather than global variables. This isolates components, allowing RagWorkflow and API routes to be unit-tested with mock objects. Additionally, all configuration is centralized in config.py, eliminating hardcoded values across the application.
